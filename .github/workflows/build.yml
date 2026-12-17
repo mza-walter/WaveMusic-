@@ -11,6 +11,11 @@ jobs:
       - name: Unzip source
         run: |
           unzip -q "$(ls *.zip | head -n 1)" -d src
+      - name: Fix unavailable Material icon in packaged source
+        run: |
+          source=src/WaveAndroid/app/src/main/java/com/wave/music/MainActivity.kt
+          grep -q 'Icons.Default.YouTubeSearchedFor' "$source"
+          sed -i 's/Icons.Default.YouTubeSearchedFor/Icons.Default.Search/g' "$source"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,4 +30,3 @@ jobs:
         with:
           name: Wave-debug-apk
           path: src/WaveAndroid/app/build/outputs/apk/debug/app-debug.apk
-          
